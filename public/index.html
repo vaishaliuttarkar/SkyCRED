@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060913">
+  <meta name="description" content="SKY CRED turns live weather into a simple sky score and a clear recommendation before you step out.">
+  <title>SKY CRED — Check the sky's credit score</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230b1220'/%3E%3Cpath d='M9 21.5h13a4.5 4.5 0 0 0 .7-8.95A7 7 0 0 0 8.4 14a3.8 3.8 0 0 0 .6 7.5Z' fill='none' stroke='%2338bdf8' stroke-width='1.8'/%3E%3Cpath d='m12 17.4 2.2 2.2 4.8-5' fill='none' stroke='%2338bdf8' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://api.weatherapi.com">
+  <link rel="preconnect" href="https://cdn.weatherapi.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="SKY CRED — check the sky's credit score before you step out.">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M9.5 22.5h12.2a4.8 4.8 0 0 0 .7-9.55A7.2 7.2 0 0 0 8.4 14.7a4 4 0 0 0 1.1 7.8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="m12.2 17.9 2.4 2.4 5-5.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name">SKY CRED</span>
+          <span class="brand-tagline">Check the sky's credit score before you step out.</span>
+        </span>
+      </a>
+      <div class="topbar-side">
+        <span class="live-pill"><span class="live-dot" aria-hidden="true"></span>Live weather</span>
+        <span class="topbar-clock" id="city-clock">Mumbai · --:--</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="search-section" aria-labelledby="search-heading">
+        <h2 class="sr-only" id="search-heading">Search for a city</h2>
+        <form class="search-form" id="search-form" novalidate>
+          <div class="search-field">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/>
+              <path d="m16.2 16.2 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <label class="sr-only" for="city-input">City name</label>
+            <input
+              id="city-input"
+              name="city"
+              type="search"
+              value="Mumbai"
+              placeholder="Search any city — Mumbai, London, Tokyo…"
+              autocomplete="off"
+              autocapitalize="words"
+              spellcheck="false"
+              maxlength="80"
+              aria-describedby="search-error"
+            >
+          </div>
+          <button class="btn btn-primary" id="search-button" type="submit">
+            <span class="btn-spinner" aria-hidden="true"></span>
+            <span id="search-button-label">Search</span>
+            <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </form>
+        <p class="field-error" id="search-error" role="alert" hidden></p>
+
+        <div class="chips-block">
+          <span class="chips-label" id="popular-label">Popular skies</span>
+          <div class="chips" id="popular-cities" role="group" aria-labelledby="popular-label"></div>
+        </div>
+      </section>
+
+      <div class="status-strip" id="status-strip" role="status" aria-live="polite" hidden>
+        <span class="spinner" aria-hidden="true"></span>
+        <span id="status-text">Checking the sky…</span>
+      </div>
+
+      <div class="error-banner" id="error-banner" role="alert" hidden>
+        <span class="error-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 3 2.5 20h19L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M12 9v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="12" cy="17" r="1" fill="currentColor"/>
+          </svg>
+        </span>
+        <div class="error-copy">
+          <strong id="error-title">Something went wrong</strong>
+          <p id="error-message"></p>
+        </div>
+        <button class="btn btn-ghost" id="retry-button" type="button" hidden>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M20 12a8 8 0 1 1-2.3-5.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M20 4v5h-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Retry
+        </button>
+      </div>
+
+      <section class="dashboard" id="dashboard" aria-busy="true">
+        <article class="hero-card" id="weather-card" data-sky="clear-night" aria-labelledby="city-name">
+          <div class="sky-layer sky-orb" aria-hidden="true"></div>
+          <div class="sky-layer sky-stars" aria-hidden="true"></div>
+          <div class="sky-layer sky-cloud sky-cloud-a" aria-hidden="true"></div>
+          <div class="sky-layer sky-cloud sky-cloud-b" aria-hidden="true"></div>
+          <div class="sky-layer sky-rain" aria-hidden="true"></div>
+          <div class="sky-layer sky-snow" aria-hidden="true"></div>
+
+          <div class="hero-content">
+            <div class="hero-top">
+              <div class="location-block">
+                <span class="location-pin" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11Z" stroke="currentColor" stroke-width="1.7"/>
+                    <circle cx="12" cy="10" r="2.6" stroke="currentColor" stroke-width="1.7"/>
+                  </svg>
+                </span>
+                <div class="location-copy">
+                  <h1 id="city-name">Mumbai</h1>
+                  <p id="location-meta">Maharashtra, India</p>
+                </div>
+              </div>
+              <div class="local-time" id="local-time">—</div>
+            </div>
+
+            <div class="hero-main">
+              <div class="temp-block">
+                <div class="temp-line">
+                  <span id="temp-c">--</span><span class="temp-unit">°C</span>
+                </div>
+                <p class="condition-text" id="condition-text">Checking the sky…</p>
+                <p class="feels-like">Feels like <span id="feels-like">--</span></p>
+              </div>
+              <div class="condition-visual">
+                <img class="condition-icon" id="condition-icon" alt="" width="128" height="128">
+              </div>
+            </div>
+
+            <div class="hero-bottom">
+              <span class="updated" id="last-updated">Updated —</span>
+              <span class="day-pill" id="day-night">—</span>
+            </div>
+          </div>
+
+          <div class="hero-empty" id="hero-empty" hidden>
+            <div class="hero-empty-inner">
+              <span class="empty-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.3 11 3.5 3.5 0 0 0 7 18Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                  <path d="m9 9 6 6M15 9l-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <h2 id="empty-title">Sky data unavailable</h2>
+              <p id="empty-text">We could not load current conditions. Check the message above and try again.</p>
+            </div>
+          </div>
+        </article>
+
+        <aside class="score-card" id="score-card" aria-labelledby="score-heading">
+          <div class="score-head">
+            <div>
+              <span class="eyebrow">App-generated</span>
+              <h2 id="score-heading">Sky Score</h2>
+            </div>
+            <span class="grade-badge" id="score-grade" title="Sky grade">—</span>
+          </div>
+
+          <div class="gauge-wrap">
+            <svg class="gauge" id="score-gauge" viewBox="0 0 140 140" role="img" aria-label="Sky score">
+              <circle class="gauge-track" cx="70" cy="70" r="58"></circle>
+              <circle class="gauge-progress" id="score-ring" cx="70" cy="70" r="58" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"></circle>
+            </svg>
+            <div class="gauge-center">
+              <span id="score-value">--</span>
+              <span class="gauge-denom">/100</span>
+            </div>
+          </div>
+
+          <div class="score-copy">
+            <h3 id="personality-title">Reading the sky…</h3>
+            <p id="personality-desc">We'll translate the weather into a simple recommendation.</p>
+          </div>
+
+          <p class="score-note">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M12 11v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              <circle cx="12" cy="7.5" r="1" fill="currentColor"/>
+            </svg>
+            App-generated interpretation — not a real credit score.
+          </p>
+        </aside>
+
+        <div class="metrics" aria-label="Primary weather metrics">
+          <article class="metric-card" data-metric="humidity">
+            <div class="metric-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 3.5s6 6.2 6 10.3a6 6 0 0 1-12 0C6 9.7 12 3.5 12 3.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <p class="metric-label">Humidity</p>
+            <p class="metric-value"><span id="humidity-value">--</span><span class="metric-unit">%</span></p>
+            <p class="metric-sub" id="humidity-sub">—</p>
+          </article>
+
+          <article class="metric-card" data-metric="wind">
+            <div class="metric-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M3 8h11a3 3 0 1 0-3-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                <path d="M3 12h15a3 3 0 1 1-3 3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                <path d="M3 16h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <p class="metric-label">Wind</p>
+            <p class="metric-value"><span id="wind-value">--</span><span class="metric-unit">km/h</span></p>
+            <p class="metric-sub" id="wind-sub">—</p>
+          </article>
+
+          <article class="metric-card" data-metric="uv">
+            <div class="metric-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/>
+                <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <p class="metric-label">UV index</p>
+            <p class="metric-value"><span id="uv-value">--</span><span class="metric-unit">Index</span></p>
+            <p class="metric-sub" id="uv-sub">—</p>
+          </article>
+        </div>
+
+        <section class="details-card" aria-labelledby="details-heading">
+          <div class="details-head">
+            <div>
+              <span class="eyebrow">Live observations</span>
+              <h2 id="details-heading">At a glance</h2>
+            </div>
+            <span class="source-pill">WeatherAPI</span>
+          </div>
+
+          <dl class="details-grid">
+            <div class="detail">
+              <dt>Cloud cover</dt>
+              <dd id="cloud-value">—</dd>
+            </div>
+            <div class="detail">
+              <dt>Visibility</dt>
+              <dd id="visibility-value">—</dd>
+            </div>
+            <div class="detail">
+              <dt>Atmospheric pressure</dt>
+              <dd id="pressure-value">—</dd>
+            </div>
+            <div class="detail">
+              <dt>Wind speed</dt>
+              <dd id="wind-detail">—</dd>
+            </div>
+            <div class="detail">
+              <dt>Temperature</dt>
+              <dd id="temp-f-value">—</dd>
+            </div>
+            <div class="detail">
+              <dt>Last updated</dt>
+              <dd id="updated-detail">—</dd>
+            </div>
+          </dl>
+        </section>
+      </section>
+
+      <section class="json-card" id="json-viewer" aria-labelledby="json-heading">
+        <div class="json-head">
+          <div>
+            <span class="eyebrow">Developer tools</span>
+            <h2 id="json-heading">API response</h2>
+            <p>Inspect the exact payload returned by WeatherAPI.</p>
+          </div>
+          <button class="btn btn-ghost copy-btn" id="copy-json" type="button" disabled>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/>
+              <path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+            <span id="copy-label">Copy JSON</span>
+          </button>
+        </div>
+
+        <div class="json-tabs" role="tablist" aria-label="JSON view">
+          <button class="json-tab is-active" id="tab-formatted" type="button" role="tab" aria-selected="true" aria-controls="panel-formatted" data-tab="formatted" tabindex="0">Formatted</button>
+          <button class="json-tab" id="tab-raw" type="button" role="tab" aria-selected="false" aria-controls="panel-raw" data-tab="raw" tabindex="-1">Raw</button>
+        </div>
+
+        <div class="json-panel" id="panel-formatted" role="tabpanel" aria-labelledby="tab-formatted" tabindex="0">
+          <pre class="json-code" id="json-formatted"></pre>
+        </div>
+        <div class="json-panel" id="panel-raw" role="tabpanel" aria-labelledby="tab-raw" tabindex="0" hidden>
+          <pre class="json-code json-code-raw" id="json-raw"></pre>
+        </div>
+
+        <p class="json-empty" id="json-empty">No response yet. Search for a city to load live JSON.</p>
+        <span class="sr-only" id="copy-status" role="status" aria-live="polite"></span>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Weather data by <a href="https://www.weatherapi.com/" target="_blank" rel="noopener noreferrer">WeatherAPI.com</a>. Sky Score is an application-generated interpretation, not a real credit score.</p>
+      <p class="footer-meta">Built with HTML, CSS &amp; vanilla JavaScript.</p>
+    </footer>
+  </div>
+
+  <span class="sr-only" id="sr-status" role="status" aria-live="polite"></span>
+  <noscript>
+    <div class="noscript">SKY CRED needs JavaScript enabled to fetch live weather.</div>
+  </noscript>
+
+  <script src="./js/config.js"></script>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

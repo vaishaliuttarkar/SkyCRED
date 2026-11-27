@@ -1,0 +1,16 @@
+{
+  "name": "skycred",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SKY CRED — check the sky's credit score before you step out.",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "dev": "node scripts/build.js && node scripts/dev-server.js",
+    "preview": "node scripts/dev-server.js",
+    "test": "node --test tests/"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
