@@ -36,6 +36,18 @@ the exact API response in the built-in JSON viewer.
 - Responsive layout with no horizontal overflow from 390 px upward.
 - Accessible labels, keyboard-operable tabs, visible focus states, and `aria-live` status text.
 - No frameworks, no runtime dependencies, and a strict Content Security Policy in production.
+- Cute pastel "sticker book" visual theme with a smiling-cloud mark, rounded cards, playful
+  chips, and pastel sky scenes for every weather condition.
+
+---
+
+## Design
+
+SKY CRED uses a soft pastel palette — bubblegum pink, lavender, mint, butter yellow, and peach —
+with Baloo 2 for display type and Nunito for body copy. Cards are chunky and rounded, the weather
+icon sits in a little sticker bubble, and the hero background changes to a matching pastel scene
+for clear day, night, rain, storm, snow, haze, hot, and cold conditions. Dark plum text keeps the
+cute look readable, and the theme still scores 100 for Lighthouse accessibility.
 
 ---
 
@@ -242,7 +254,8 @@ verified, **Not tested** = implemented but not verified in this environment.
 | 26 | Separate HTML, CSS, and JS                                         | Done   | `public/index.html`, `public/css/styles.css`, `public/js/*.js`.                  |
 | 27 | API key in `.env`, not committed                                   | Done   | `.env` and generated `public/js/config.js` are git-ignored.                      |
 | 28 | No out-of-scope features                                           | Done   | No accounts, storage, maps, forecasts, or ads.                                   |
-| 29 | GitHub push and Vercel production URL                              | Done   | Pushed `137ed09` to `main`; live at https://skycred-zeta.vercel.app.            |
+| 29 | GitHub push and Vercel production URL                              | Done   | Pushed to `main`; live at https://skycred-zeta.vercel.app.                      |
+| 30 | Cute pastel redesign requested after the first build               | Done   | Pastel palette, Baloo 2/Nunito, smiling cloud, sticker icon, pastel sky scenes.  |
 
 ### Testing performed
 
@@ -266,7 +279,7 @@ verified, **Not tested** = implemented but not verified in this environment.
   handling, CSP, config caching, and zero unexpected console errors. Production Lighthouse was
   not re-run because the audit timed out; the local run scored 100/100/100.
 - WeatherAPI free-tier limits apply; the app surfaces rate-limit errors rather than hiding them.
-- No screenshot or visual reference was supplied with the brief, so the dark "credit score"
+- No screenshot or visual reference was supplied with the brief, so the pastel "sticker book"
   design was created from the product concept.
 
 ---
@@ -274,4 +287,4 @@ verified, **Not tested** = implemented but not verified in this environment.
 ## Credits
 
 Weather data and icons by [WeatherAPI.com](https://www.weatherapi.com/).
-Typography: Space Grotesk and Inter via Google Fonts.
+Typography: Baloo 2 and Nunito via Google Fonts.

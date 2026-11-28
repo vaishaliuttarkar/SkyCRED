@@ -124,12 +124,12 @@ export function getConditionCategory(code, text = '') {
 }
 
 function gradeFor(score) {
-  if (score >= 90) return { grade: 'A+', gradeLabel: 'Excellent', color: '#34d399' };
-  if (score >= 80) return { grade: 'A', gradeLabel: 'Great', color: '#4ade80' };
-  if (score >= 70) return { grade: 'B', gradeLabel: 'Good', color: '#a3e635' };
-  if (score >= 60) return { grade: 'C', gradeLabel: 'Fair', color: '#fbbf24' };
-  if (score >= 50) return { grade: 'D', gradeLabel: 'Poor', color: '#fb923c' };
-  return { grade: 'E', gradeLabel: 'Rough', color: '#fb7185' };
+  if (score >= 90) return { grade: 'A+', gradeLabel: 'Excellent', color: '#3bbf9a' };
+  if (score >= 80) return { grade: 'A', gradeLabel: 'Great', color: '#5cc98a' };
+  if (score >= 70) return { grade: 'B', gradeLabel: 'Good', color: '#a8c94a' };
+  if (score >= 60) return { grade: 'C', gradeLabel: 'Fair', color: '#e8b33f' };
+  if (score >= 50) return { grade: 'D', gradeLabel: 'Poor', color: '#ef9a62' };
+  return { grade: 'E', gradeLabel: 'Rough', color: '#e86f8c' };
 }
 
 function computeScore({ temp, feels, wind, humidity, uv, cloud, visibility, category, text }) {
