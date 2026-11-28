@@ -13,7 +13,7 @@ the exact API response in the built-in JSON viewer.
 
 ## Live demo
 
-- **Vercel:** _added after the first production deployment_
+- **Vercel:** https://skycred-zeta.vercel.app
 - **Repository:** https://github.com/vaishaliuttarkar/SkyCRED
 
 ---
@@ -242,7 +242,7 @@ verified, **Not tested** = implemented but not verified in this environment.
 | 26 | Separate HTML, CSS, and JS                                         | Done   | `public/index.html`, `public/css/styles.css`, `public/js/*.js`.                  |
 | 27 | API key in `.env`, not committed                                   | Done   | `.env` and generated `public/js/config.js` are git-ignored.                      |
 | 28 | No out-of-scope features                                           | Done   | No accounts, storage, maps, forecasts, or ads.                                   |
-| 29 | GitHub push and Vercel production URL                              | Partial| Repository push and deployment are the final step; URL added above when live.    |
+| 29 | GitHub push and Vercel production URL                              | Done   | Pushed `137ed09` to `main`; live at https://skycred-zeta.vercel.app.            |
 
 ### Testing performed
 
@@ -262,7 +262,9 @@ verified, **Not tested** = implemented but not verified in this environment.
 - Only Chromium was exercised. Firefox and Safari were not tested.
 - Clipboard write succeeded, but reading the clipboard back was blocked by browser permissions;
   the UI confirmation and the `navigator.clipboard` success path were verified instead.
-- The deployed Vercel URL, HTTPS, and production CSP are verified after deployment.
+- The production deployment was verified for live Mumbai data, London search, invalid-city
+  handling, CSP, config caching, and zero unexpected console errors. Production Lighthouse was
+  not re-run because the audit timed out; the local run scored 100/100/100.
 - WeatherAPI free-tier limits apply; the app surfaces rate-limit errors rather than hiding them.
 - No screenshot or visual reference was supplied with the brief, so the dark "credit score"
   design was created from the product concept.
